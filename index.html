@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio d'Eliaz Toulougoussou, étudiant en BTS SIO option SISR : réseaux, systèmes et cybersécurité."
+    />
+
+    <title>Portfolio | Eliaz TOULOUGOUSSOU</title>
+
+    <!-- Typographies Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Ajoute la classe "js" dès le départ : l'écran de chargement n'existe que si JavaScript fonctionne -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <!-- =====================================
+         ÉCRAN DE CHARGEMENT (≈ 7 secondes)
+         Lucioles (canvas) + phrase d'accroche
+    ====================================== -->
+    <div
+      id="intro"
+      class="intro"
+      role="status"
+      aria-label="Chargement du portfolio"
+    >
+      <canvas id="lucioles" aria-hidden="true"></canvas>
+      <p class="intro-text" id="intro-text">
+        La sécurisation des infrastructures par la créativité
+      </p>
+      <button type="button" id="intro-skip" class="intro-skip">
+        Passer l'intro
+      </button>
+    </div>
+
+    <!-- =====================================
+         EN-TÊTE ET NAVIGATION
+    ====================================== -->
+    <header>
+      <nav aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos de moi</a>
+        <a href="#formation">Ma formation</a>
+        <a href="#projets">Mes projets</a>
+        <a href="#veille">Veille informatique</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <!-- =====================================
+             LANDING PAGE
+        ====================================== -->
+      <section id="accueil">
+        <!-- Hero Banner : image de fond = assets/hero-banner.jpeg -->
+        <div class="hero-banner">
+          <div class="hero-text">
+            <h1>Eliaz TOULOUGOUSSOU</h1>
+            <p class="hero-formation">
+              Étudiant en deuxième année d’un BTS SIO option SISR - Réseaux
+              &amp; sécurité
+            </p>
+            <p class="hero-presentation">
+              Découvrez le résultat de mes recherches en administration réseaux
+              et cybersécurité à travers mes expérimentations sur Cisco Packet
+              Tracer. Mêlant méthodologie, curiosité et créativité, je souhaite
+              parfaire mon apprentissage en milieu professionnel pour me former
+              auprès d'experts.
+            </p>
+          </div>
+        </div>
+
+        <!-- Les 5 cartes de tarot (générées par script.js, verso visible) -->
+        <div class="arcanes-zone" id="arcanes">
+          <h2 class="arcanes-titre">Choisis une carte</h2>
+          <div class="arcanes" id="arcanes-liste"></div>
+        </div>
+      </section>
+
+      <!-- =====================================
+             CHAPITRES (un seul visible à la fois)
+             Chaque chapitre : carte à gauche + résumé à droite,
+             détail en dessous.
+        ====================================== -->
+      <div id="chapitres">
+        <!-- ---------- 1. À PROPOS DE MOI ---------- -->
+        <section id="apropos" class="chapitre" hidden>
+          <a href="#arcanes" class="retour" data-retour>← Retour aux arcanes</a>
+          <div class="chapitre-haut">
+            <div class="chapitre-carte" data-carte="ermite"></div>
+            <div class="chapitre-resume">
+              <h2>À propos de moi</h2>
+              <p>
+                Une approche créative et rigoureuse, une curiosité tournée vers
+                la cybersécurité et une méthode itérative : planifier, vérifier,
+                déployer.
+              </p>
+            </div>
+          </div>
+          <div class="chapitre-detail">
+            <div class="grille-3">
+              <article class="panel">
+                <h3>La créativité au centre de tout</h3>
+                <p>
+                  J’aborde chaque projet avec un regard neuf, alliant approche
+                  créative et rigueur pragmatique. Plutôt que d'appliquer des
+                  solutions génériques, je cherche à comprendre les enjeux
+                  profonds pour proposer des architectures innovantes.
+                </p>
+              </article>
+              <article class="panel">
+                <h3>Shoot for the stars</h3>
+                <p>
+                  Curieux de nature et animé par une volonté de progression, je
+                  m’investis pleinement dans l’exploration des nouvelles
+                  frontières technologiques, notamment en cybersécurité. Mon
+                  ambition est de devenir un acteur clé de la transformation
+                  numérique.
+                </p>
+              </article>
+              <article class="panel">
+                <h3>Construire, tester, améliorer</h3>
+                <p>
+                  Ma démarche repose sur une logique de progression itérative :
+                  planifier, vérifier, déployer. Cette méthode structurée
+                  m'assure de livrer des infrastructures optimisées, sécurisées
+                  et prêtes pour la mise en production.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 2. MA FORMATION ---------- -->
+        <section id="formation" class="chapitre" hidden>
+          <a href="#arcanes" class="retour" data-retour>← Retour aux arcanes</a>
+          <div class="chapitre-haut">
+            <div class="chapitre-carte" data-carte="pape"></div>
+            <div class="chapitre-resume">
+              <h2>Ma formation</h2>
+              <p>
+                Actuellement en deuxième année de BTS SIO option SISR (<em
+                  >Solutions d'Infrastructure, Systèmes et Réseaux</em
+                >) à MyDigitalSchool, je suis un cursus de 1 350 heures (120
+                crédits ECTS) axé sur la conception, le déploiement et la
+                sécurisation des infrastructures informatiques.
+              </p>
+            </div>
+          </div>
+          <div class="chapitre-detail">
+            <div class="grille-3">
+              <article class="panel">
+                <span class="badge badge-blue">Bloc B1 · Épreuve E5</span>
+                <h3>Support &amp; Continuité de service</h3>
+                <p>
+                  Gestion du patrimoine informatique, traitement des incidents
+                  et demandes utilisateurs, gestion de projet et conduite d'un
+                  projet complet de création d'un service informatique (49h de
+                  mise en pratique).
+                </p>
+              </article>
+              <article class="panel">
+                <span class="badge badge-orange">Bloc B2 · Épreuve E6</span>
+                <h3>Administration Systèmes &amp; Réseaux</h3>
+                <p>
+                  Routage et commutation, administration des serveurs, gestion
+                  des services réseau, virtualisation et cloud computing,
+                  programmation pour l'administration système, ainsi que 91
+                  heures dédiées au projet système et réseau sécurisé.
+                </p>
+              </article>
+              <article class="panel">
+                <span class="badge badge-purple">Bloc B3 · Épreuve E7</span>
+                <h3>Cybersécurité des Services</h3>
+                <p>
+                  Protection des données et organisation, sécurisation des
+                  infrastructures et sécurité des réseaux (77 heures de
+                  spécialisation SISR).
+                </p>
+              </article>
+            </div>
+
+            <div class="grille-2">
+              <article class="panel panel-accent">
+                <h3>Objectif 2027 — 2028 | Bachelor / Bac+3 en Alternance</h3>
+                <p>
+                  Poursuite d'études en contrat d'alternance orienté
+                  administration systèmes, réseaux et cybersécurité, dans la
+                  continuité de mes acquis en infrastructure et avec l'ambition
+                  d'évoluer vers un Bac+5 en pentesting et sécurité
+                  offensive/défensive.
+                </p>
+              </article>
+              <article class="panel">
+                <h3>En continu | Autoformation &amp; Pratique personnelle</h3>
+                <p>
+                  Validation des modules du MOOC de l'ANSSI
+                  (<em>SecNumAcadémie</em>), résolution de scénarios d'intrusion
+                  et de défense sur TryHackMe et Root-Me, et maintien d'un
+                  environnement homelab sous Linux et équipements Cisco.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 3. MES PROJETS ---------- -->
+        <section id="projets" class="chapitre" hidden>
+          <a href="#arcanes" class="retour" data-retour>← Retour aux arcanes</a>
+          <div class="chapitre-haut">
+            <div class="chapitre-carte" data-carte="bateleur"></div>
+            <div class="chapitre-resume">
+              <h2>Mes projets</h2>
+              <p>
+                Trois projets : la simulation d'architectures réseau sous Cisco
+                Packet Tracer, le déploiement d'un serveur auto-hébergé
+                sécurisé, et un outil Python d'analyse de logs.
+              </p>
+            </div>
+          </div>
+          <div class="chapitre-detail">
+            <article class="projet">
+              <p class="projet-num">Projet 01</p>
+              <h3>Simulation &amp; Modélisation d'Architectures Réseau</h3>
+              <h4>Contexte</h4>
+              <p>
+                Réalisation de maquettes et de simulations sur Cisco Packet
+                Tracer dans une démarche d'expérimentation pratique, afin de
+                visualiser et comprendre en profondeur le fonctionnement interne
+                d'un réseau d'entreprise (couches OSI et TCP/IP).
+              </p>
+              <h4>Réalisations</h4>
+              <ul>
+                <li>
+                  Découpage logique et segmentation des flux par création de
+                  VLANs et configuration de liaisons Trunk (802.1Q).
+                </li>
+                <li>
+                  Mise en place du routage inter-VLAN
+                  (<em>Router-on-a-Stick</em>) et du routage statique pour
+                  permettre la communication entre différents sous-réseaux.
+                </li>
+                <li>
+                  Configuration de l'agrégation de liens (EtherChannel) afin de
+                  tester la redondance et l'augmentation de la bande passante
+                  entre commutateurs.
+                </li>
+                <li>
+                  Déploiement de pools DHCP pour l'attribution dynamique des
+                  adresses IP et tests de filtrage via listes de contrôle
+                  d'accès (ACL standards et étendues).
+                </li>
+                <li>
+                  Analyse des trames et diagnostic de connectivité étape par
+                  étape pour isoler les pannes de configuration.
+                </li>
+              </ul>
+              <h4>Compétences mobilisées</h4>
+              <ul class="tags">
+                <li>Cisco Packet Tracer</li>
+                <li>Modèles OSI / TCP-IP</li>
+                <li>VLAN</li>
+                <li>Trunking 802.1Q</li>
+                <li>Routage inter-VLAN</li>
+                <li>EtherChannel</li>
+                <li>DHCP</li>
+                <li>ACL</li>
+              </ul>
+            </article>
+
+            <article class="projet">
+              <p class="projet-num">Projet 02</p>
+              <h3>
+                Déploiement, Administration &amp; Hardening d'un Serveur
+                Auto-Hébergé
+              </h3>
+              <h4>Contexte</h4>
+              <p>
+                Conception et mise en production complète d'un serveur personnel
+                sur matériel dédié (HP ProDesk sous Linux Debian / Ubuntu) afin
+                d'héberger une plateforme multimédia privée (Jellyfin)
+                accessible à distance pour ma famille, en appliquant une
+                approche <em>Defense-in-Depth</em> (sécurité en profondeur).
+              </p>
+              <h4>Réalisations</h4>
+              <ul>
+                <li>
+                  <strong>Administration Système &amp; Stockage :</strong>
+                  Installation de l'OS serveur en ligne de commande,
+                  partitionnement, gestion fine des utilisateurs, des groupes et
+                  des permissions/ACL Linux selon le principe du moindre
+                  privilège.
+                </li>
+                <li>
+                  <strong
+                    >Déploiement Applicatif &amp; Base de Données :</strong
+                  >
+                  Installation et configuration de Jellyfin pour le streaming
+                  vidéo, couplé à un serveur de base de données MariaDB sécurisé
+                  (comptes dédiés à droits restreints) et administration via
+                  phpMyAdmin.
+                </li>
+                <li>
+                  <strong
+                    >Durcissement (<em>Hardening</em>) &amp; Contrôle d'Accès
+                    :</strong
+                  >
+                  Sécurisation poussée du démon SSH (désactivation de la
+                  connexion <code>root</code> et de l'authentification par mot
+                  de passe, authentification obligatoire par clés asymétriques,
+                  modification du port d'écoute par défaut).
+                </li>
+                <li>
+                  <strong>Protection Réseau &amp; Intrusion :</strong>
+                  Déploiement de Fail2Ban pour bloquer automatiquement les
+                  tentatives de force brute, mise en place de règles de pare-feu
+                  strictes, filtrage par adresse MAC au niveau réseau et
+                  cloisonnement des accès externes via un tunnel VPN chiffré
+                  afin de n'exposer aucun service critique directement sur
+                  Internet.
+                </li>
+                <li>
+                  <strong>Supervision &amp; Maintenance :</strong> Vérification
+                  régulière des journaux système (<code>syslog</code>,
+                  <code>auth.log</code>), gestion des mises à jour de sécurité
+                  et optimisation des flux réseau.
+                </li>
+              </ul>
+              <h4>Compétences mobilisées</h4>
+              <ul class="tags">
+                <li>Linux (Debian/Ubuntu)</li>
+                <li>Hardening SSH</li>
+                <li>VPN</li>
+                <li>Fail2Ban</li>
+                <li>Filtrage MAC</li>
+                <li>MariaDB</li>
+                <li>Jellyfin</li>
+                <li>ACL Linux</li>
+                <li>Administration CLI</li>
+              </ul>
+            </article>
+
+            <article class="projet">
+              <p class="projet-num">Projet 03</p>
+              <h3>
+                Autoformation en Scripting Python : Automatisation &amp; Analyse
+                de Logs
+              </h3>
+              <h4>Contexte</h4>
+              <p>
+                Démarche d'autoformation au développement Python avec un double
+                objectif : automatiser dans un premier temps les tâches
+                d'administration et de surveillance sur mon serveur personnel,
+                puis acquérir des compétences de scripting directement
+                déployables sur le terrain en entreprise (administration système
+                et cybersécurité).
+              </p>
+              <h4>Réalisations</h4>
+              <ul>
+                <li>
+                  Conception et développement d'un outil en ligne de commande
+                  (CLI) dédié à l'analyse automatisée de fichiers de logs
+                  système et réseau.
+                </li>
+                <li>
+                  Implémentation d'un moteur de filtrage permettant d'extraire
+                  uniquement les événements critiques (<code>WARNING</code> et
+                  <code>CRITICAL</code>) pour accélérer la détection
+                  d'anomalies.
+                </li>
+                <li>
+                  Ajout d'une logique de tri et de catégorisation d'adresses IP
+                  permettant de distinguer automatiquement les machines du
+                  réseau local interne (<code>192.168.x.x</code>) des adresses
+                  IP externes potentiellement suspectes.
+                </li>
+                <li>
+                  Structuration du code en vue d'évolutions futures (génération
+                  de rapports automatisés, alertes et scripts de scan réseau).
+                </li>
+              </ul>
+              <h4>Compétences mobilisées</h4>
+              <ul class="tags">
+                <li>Python 3</li>
+                <li>Scripting CLI</li>
+                <li>Parsing de fichiers logs</li>
+                <li>Regex</li>
+                <li>Automatisation SysAdmin</li>
+                <li>Pré-analyse sécurité</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ---------- 4. VEILLE INFORMATIQUE ---------- -->
+        <section id="veille" class="chapitre" hidden>
+          <a href="#arcanes" class="retour" data-retour>← Retour aux arcanes</a>
+          <div class="chapitre-haut">
+            <div class="chapitre-carte" data-carte="papesse"></div>
+            <div class="chapitre-resume">
+              <h2>Veille informatique</h2>
+              <p>
+                Trois sources de référence pour suivre l'actualité de la
+                cybersécurité. Chaque bloc affiche les derniers articles (flux
+                RSS) et renvoie vers le site.
+              </p>
+            </div>
+          </div>
+          <div class="chapitre-detail">
+            <!-- Trois blocs alignés horizontalement.
+                         data-feed = adresse du flux RSS lu par script.js -->
+            <div class="flux">
+              <a
+                class="flux-bloc"
+                href="https://campuscyber.fr/decouvrez-les-dernieres-actualites-du-campus-cyber/"
+                target="_blank"
+                rel="noopener"
+                data-feed="https://campuscyber.fr/feed/"
+              >
+                <span class="badge badge-purple">Campus Cyber</span>
+                <h3>Campus Cyber</h3>
+                <ul class="flux-liste">
+                  <li>Découvrir les dernières actualités du Campus Cyber</li>
+                </ul>
+                <span class="flux-lien">Visiter le site →</span>
+              </a>
+              <a
+                class="flux-bloc"
+                href="https://cyber.gouv.fr"
+                target="_blank"
+                rel="noopener"
+                data-feed="https://www.cert.ssi.gouv.fr/feed/"
+              >
+                <span class="badge badge-blue">ANSSI</span>
+                <h3>Cyber.gouv.fr</h3>
+                <ul class="flux-liste">
+                  <li>Actualités et alertes de l'ANSSI et du CERT-FR</li>
+                </ul>
+                <span class="flux-lien">Visiter le site →</span>
+              </a>
+              <a
+                class="flux-bloc"
+                href="https://dcod.ch"
+                target="_blank"
+                rel="noopener"
+                data-feed="https://dcod.ch/feed/"
+              >
+                <span class="badge badge-orange">DCOD</span>
+                <h3>DCOD</h3>
+                <ul class="flux-liste">
+                  <li>Actualités cybersécurité et cybercriminalité</li>
+                </ul>
+                <span class="flux-lien">Visiter le site →</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 5. CONTACT ---------- -->
+        <!-- ---------- 5. CONTACT ---------- -->
+        <section id="contact" class="chapitre" hidden>
+          <a href="#arcanes" class="retour" data-retour>← Retour aux arcanes</a>
+          <div class="chapitre-haut">
+            <div class="chapitre-carte" data-carte="soleil"></div>
+            <div class="chapitre-resume">
+              <h2>Contact</h2>
+              <p>
+                Si vous êtes intéressé par les différents projets présentés et
+                mes compétences, je vous invite très fortement à me contacter.
+              </p>
+            </div>
+          </div>
+          <div class="chapitre-detail">
+            <div class="contact-bloc">
+              <p>
+                Si vous êtes intéressé par les différents projets présentés et
+                mes compétences, je vous invite très fortement à me contacter.
+                Je serai ravi de discuter avec vous dans le cadre de ma
+                recherche d'alternance pour mon diplôme BTS SIO option SISR ou
+                autour de mon avenir professionnel.
+              </p>
+
+              <!-- Remplacer action="#" par l'adresse de ton service d'envoi (ex. Formspree) :
+                 ton e-mail reste ainsi invisible. -->
+              <form class="form" action="#" method="post">
+                <label for="nom">Nom</label>
+                <input
+                  id="nom"
+                  name="nom"
+                  type="text"
+                  autocomplete="name"
+                  required
+                />
+                <label for="email">E-mail</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                />
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                ></textarea>
+                <button type="submit" class="btn-cartoon">Envoyer</button>
+              </form>
+
+              <ul class="reseaux">
+                <li>
+                  <a
+                    href="https://github.com/elitoul"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/%F0%9F%94%92-eliaz-toulougoussou-%F0%9F%A6%8A-76448a313/"
+                    target="_blank"
+                    rel="noopener"
+                    >LinkedIn</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://tryhackme.com/p/.eli"
+                    target="_blank"
+                    rel="noopener"
+                    >TryHackMe</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.root-me.org/eli-1084742?lang=fr#7259ae44186cc6f995ae066e20327143"
+                    target="_blank"
+                    rel="noopener"
+                    >Root-Me</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2026 Eliaz TOULOUGOUSSOU · BTS SIO option SISR</p>
+    </footer>
+
+    <!-- Voile sombre derrière la carte qui se retourne -->
+    <div id="voile" class="voile" aria-hidden="true"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

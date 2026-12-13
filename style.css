@@ -1,0 +1,952 @@
+
+/* =========================================
+   1. VARIABLES ET IDENTITÉ VISUELLE
+========================================= */
+
+:root {
+    /* Couleurs principales */
+    --color-background: #17171C;
+    --color-text: #F4F1F8;
+    --color-secondary: #36333F;
+
+    /* Couleurs cartoon */
+    --color-purple: #B99AF5;
+    --color-blue: #91C9E5;
+    --color-orange: #F0AD78;
+
+    /* Typographies */
+    --font-title: "Fredoka", sans-serif;
+    --font-text: "Nunito", sans-serif;
+
+    /* Style cartoon */
+    --border-sketch: 2px solid var(--color-text);
+    --border-radius-card: 18px;
+    --shadow-cartoon: 5px 5px 0 var(--color-purple);
+
+    /* Interactions */
+    --transition-cartoon: 0.3s ease;
+
+    /* Encre des inscriptions sur les cartes (brun sombre, lisible sur le papier crème) */
+    --color-ink: #3A2A14;
+}
+
+
+/* =========================================
+   2. RÉINITIALISATION
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-text);
+    overflow-x: hidden;
+}
+
+/* Pendant l'écran de chargement, on empêche le défilement */
+body.chargement {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================================
+   3. ÉCRAN DE CHARGEMENT
+========================================= */
+
+.intro {
+    display: none;
+}
+
+.js .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--color-background);
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.intro.fini {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#lucioles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.intro-text {
+    position: relative;
+    max-width: 24ch;
+    padding: 0 6%;
+
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: clamp(2rem, 6vw, 4.2rem);
+    line-height: 1.2;
+    text-align: center;
+
+    color: var(--color-text);
+    text-shadow: 0 0 24px rgba(240, 173, 120, 0.35);
+}
+
+/* Chaque mot est dans un <span> créé par le script */
+.intro-text .mot {
+    display: inline-block;
+    margin: 0 0.12em;
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+    transition: opacity 1s ease, transform 1s ease, filter 1s ease;
+}
+
+.intro-text .mot.visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+.intro-skip {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+
+    padding: 8px 16px;
+
+    color: var(--color-text);
+    background: transparent;
+    border: 1px solid rgba(244, 241, 248, 0.4);
+    border-radius: 999px;
+
+    font-family: var(--font-text);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.intro-skip:hover {
+    border-color: var(--color-purple);
+    color: var(--color-purple);
+}
+
+
+/* =========================================
+   4. EN-TÊTE ET NAVIGATION
+========================================= */
+
+body > header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 5%;
+
+    background-color: rgba(23, 23, 28, 0.85);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(244, 241, 248, 0.1);
+
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+nav a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--color-purple);
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 10px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background: var(--color-purple);
+    color: var(--color-background);
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   5. TYPOGRAPHIE
+========================================= */
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-title);
+    font-weight: 600;
+}
+
+h1 {
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin-bottom: 18px;
+}
+
+h3 {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+h4 {
+    margin: 16px 0 6px;
+    font-family: var(--font-title);
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--color-orange);
+}
+
+p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(244, 241, 248, 0.12);
+    font-size: 0.92em;
+}
+
+
+/* =========================================
+   6. LANDING PAGE : HERO BANNER
+========================================= */
+
+#accueil {
+    background-color: var(--color-background);
+    padding-top: 80px;
+}
+
+.hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: 560px;
+    aspect-ratio: 1493 / 640;
+
+    background-image: url("./assets/hero-banner.jpeg");
+    background-size: cover;
+    background-position: 45% center;
+    background-repeat: no-repeat;
+}
+
+/* Dégradés : lisibilité du texte à gauche + fondu vers le fond du site en bas */
+.hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(23, 23, 28, 0.92) 0%, rgba(23, 23, 28, 0.55) 30%, rgba(23, 23, 28, 0) 50%),
+        linear-gradient(0deg, var(--color-background) 0%, rgba(23, 23, 28, 0) 18%);
+}
+
+.hero-text {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(32%, 480px);
+}
+
+.hero-formation {
+    margin: 14px 0 18px;
+    font-family: var(--font-title);
+    font-weight: 500;
+    font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+    color: var(--color-purple);
+    line-height: 1.35;
+}
+
+.hero-presentation {
+    font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+    line-height: 1.65;
+}
+
+
+/* =========================================
+   7. CARTES DE TAROT : LIGNE D'ACCUEIL
+========================================= */
+
+.arcanes-zone {
+    width: 100%;
+    padding: 30px 5% 90px;
+    text-align: center;
+}
+
+.arcanes-titre {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin-bottom: 34px;
+    color: var(--color-text);
+}
+
+.arcanes {
+    display: flex;
+    justify-content: center;
+    gap: clamp(6px, 2vw, 28px);
+    padding-top: 14px;
+}
+
+/* --- Carte : un bouton qui contient la carte 3D --- */
+.carte-btn {
+    width: clamp(58px, 15vw, 190px);
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform var(--transition-cartoon);
+}
+
+/* Survol : la carte se soulève et grandit légèrement (sans se retourner) */
+@media (hover: hover) {
+    .carte-btn:hover,
+    .carte-btn:focus-visible {
+        transform: translateY(-14px) scale(1.06);
+        z-index: 2;
+    }
+
+    .carte-btn:hover .tarot {
+        filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.55));
+    }
+}
+
+.carte-btn.choisie {
+    visibility: hidden;
+}
+
+/* --- Structure d'une carte 3D --- */
+.tarot {
+    /* container-type : permet de dimensionner les textes selon la largeur de la carte (unité cqw) */
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 2;
+    perspective: 1200px;
+    transition: filter var(--transition-cartoon);
+}
+
+.tarot-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1s ease-in-out;
+}
+
+.tarot.retournee .tarot-inner {
+    transform: rotateY(180deg);
+}
+
+.tarot-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 3.5cqw;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.tarot-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Le recto est caché derrière : on le tourne de 180° au départ */
+.tarot-recto {
+    transform: rotateY(180deg);
+}
+
+/* Inscriptions : placées dans les cadres vides de l'image (haut et bas) */
+.tarot-haut,
+.tarot-bas {
+    position: absolute;
+    left: 11%;
+    width: 78%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    font-family: var(--font-title);
+    color: var(--color-ink);
+}
+
+.tarot-haut {
+    top: 6.6%;
+    height: 14.6%;
+}
+
+.tarot-num {
+    font-weight: 700;
+    font-size: 15cqw;
+    line-height: 1;
+    letter-spacing: 0.04em;
+}
+
+.tarot-section {
+    margin-top: 2.5cqw;
+    font-weight: 500;
+    font-size: 6.4cqw;
+    line-height: 1.1;
+}
+
+.tarot-bas {
+    top: 85.6%;
+    height: 8.2%;
+
+    font-weight: 700;
+    font-size: 10cqw;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   8. CARTE QUI SE DÉTACHE (animation de sélection)
+========================================= */
+
+.voile {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    background: rgba(10, 10, 14, 0.72);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.voile.actif {
+    opacity: 1;
+    visibility: visible;
+}
+
+.carte-volante {
+    position: fixed;
+    z-index: 500;
+    margin: 0;
+    transition: left 0.6s ease, top 0.6s ease, width 0.6s ease, height 0.6s ease;
+}
+
+.carte-volante .tarot {
+    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.7));
+}
+
+
+/* =========================================
+   9. STRUCTURE DES CHAPITRES
+========================================= */
+
+.chapitre {
+    width: 100%;
+    min-height: 100vh;
+    padding: 120px 8% 90px;
+    position: relative;
+}
+
+.chapitre:nth-of-type(odd) {
+    background-color: var(--color-secondary);
+}
+
+.chapitre:nth-of-type(even) {
+    background-color: var(--color-background);
+}
+
+.chapitre > * {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.retour {
+    display: block;
+    width: fit-content;
+    margin-left: max(0px, calc((100% - 1100px) / 2)) !important;
+    margin-bottom: 30px;
+    color: var(--color-blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.retour:hover {
+    color: var(--color-purple);
+}
+
+/* Carte à gauche, résumé à droite */
+.chapitre-haut {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.chapitre-carte {
+    flex: 0 0 clamp(150px, 19vw, 230px);
+}
+
+.chapitre-carte .tarot-inner {
+    transition: none;
+}
+
+.chapitre-carte.attente {
+    visibility: hidden;
+}
+
+.chapitre-resume {
+    flex: 1;
+}
+
+.chapitre-resume p {
+    max-width: 58ch;
+    font-size: 1.15rem;
+}
+
+/* Le contenu détaillé apparaît en dessous, avec un fondu */
+.chapitre-detail {
+    animation: apparition 0.8s ease both;
+    animation-delay: 0.2s;
+}
+
+.chapitre.sans-delai .chapitre-detail {
+    animation-delay: 0s;
+}
+
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+}
+
+
+/* =========================================
+   10. PANNEAUX, GRILLES ET ÉTIQUETTES
+========================================= */
+
+.grille-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.grille-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.panel {
+    padding: 26px;
+    background-color: var(--color-background);
+    border: var(--border-sketch);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-cartoon);
+}
+
+#formation .panel,
+#veille .panel {
+    background-color: var(--color-secondary);
+}
+
+.chapitre:nth-of-type(odd) .panel {
+    background-color: var(--color-background);
+}
+
+.chapitre:nth-of-type(even) .panel {
+    background-color: var(--color-secondary);
+}
+
+.panel-accent {
+    box-shadow: 5px 5px 0 var(--color-orange);
+}
+
+.badge {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-background);
+}
+
+.badge-blue { background: var(--color-blue); }
+.badge-orange { background: var(--color-orange); }
+.badge-purple { background: var(--color-purple); }
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.tags li {
+    padding: 4px 14px;
+    border: 1px solid var(--color-blue);
+    border-radius: 999px;
+    color: var(--color-blue);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   11. PROJETS
+========================================= */
+
+.projet {
+    margin-bottom: 30px;
+    padding: 30px;
+    background-color: var(--color-secondary);
+    border: var(--border-sketch);
+    border-radius: var(--border-radius-card);
+    box-shadow: 5px 5px 0 var(--color-orange);
+}
+
+.chapitre:nth-of-type(odd) .projet {
+    background-color: var(--color-background);
+}
+
+.projet-num {
+    font-family: var(--font-title);
+    font-weight: 600;
+    color: var(--color-purple);
+}
+
+.projet ul:not(.tags) {
+    padding-left: 22px;
+    line-height: 1.7;
+}
+
+.projet li {
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   12. VEILLE : TROIS BLOCS ALIGNÉS
+========================================= */
+
+.flux {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.flux-bloc {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+
+    color: var(--color-text);
+    text-decoration: none;
+
+    background-color: var(--color-secondary);
+    border: var(--border-sketch);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-cartoon);
+
+    transition: var(--transition-cartoon);
+}
+
+.chapitre:nth-of-type(odd) .flux-bloc {
+    background-color: var(--color-background);
+}
+
+.flux-bloc:hover,
+.flux-bloc:focus-visible {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--color-orange);
+}
+
+.flux-bloc .badge {
+    align-self: flex-start;
+}
+
+.flux-liste {
+    flex: 1;
+    margin: 8px 0 18px 20px;
+    line-height: 1.55;
+}
+
+.flux-liste li {
+    margin-bottom: 8px;
+}
+
+.flux-lien {
+    font-weight: 800;
+    color: var(--color-blue);
+}
+
+
+/* =========================================
+   13. CONTACT
+========================================= */
+
+.contact-bloc {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--color-background);
+    border: var(--border-sketch);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-cartoon);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    margin: 24px 0;
+}
+
+.form label {
+    margin-top: 14px;
+    font-weight: 700;
+}
+
+.form input,
+.form textarea {
+    margin-top: 6px;
+    padding: 10px 12px;
+    background: var(--color-secondary);
+    color: var(--color-text);
+    border: var(--border-sketch);
+    border-radius: 10px;
+    font-family: var(--font-text);
+    font-size: 1rem;
+}
+
+.form button {
+    margin-top: 22px;
+    align-self: flex-start;
+}
+
+.reseaux {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+}
+
+.reseaux a {
+    display: inline-block;
+    padding: 8px 18px;
+    color: var(--color-blue);
+    border: 1px solid var(--color-blue);
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition-cartoon);
+}
+
+.reseaux a:hover {
+    background: var(--color-blue);
+    color: var(--color-background);
+}
+
+
+/* =========================================
+   14. BOUTONS CARTOON ET PIED DE PAGE
+========================================= */
+
+.btn-cartoon {
+    display: inline-block;
+    padding: 12px 24px;
+    color: var(--color-background);
+    background-color: var(--color-purple);
+    border: var(--border-sketch);
+    border-radius: 12px;
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 var(--color-orange);
+    transition: var(--transition-cartoon);
+}
+
+.btn-cartoon:hover,
+.btn-cartoon:focus-visible {
+    transform: translate(-3px, -3px) rotate(-2deg);
+    box-shadow: 8px 8px 0 var(--color-orange);
+}
+
+footer {
+    padding: 30px 5%;
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.6;
+    background-color: var(--color-background);
+}
+
+footer p {
+    font-size: inherit;
+}
+
+
+/* =========================================
+   15. RESPONSIVE : TABLETTES ET PETITS ÉCRANS
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    /* Hero : l'image en haut, le texte dessous */
+    .hero-banner {
+        aspect-ratio: auto;
+        min-height: 0;
+        height: auto;
+        background-image: none;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero-banner::before {
+        position: relative;
+        order: 0;
+        inset: auto;
+        height: 52vw;
+        min-height: 240px;
+        background:
+            linear-gradient(0deg, var(--color-background) 0%, rgba(23, 23, 28, 0) 25%),
+            url("./assets/hero-banner.jpeg") 45% center / cover no-repeat;
+    }
+
+    .hero-text {
+        position: static;
+        order: 1;
+        transform: none;
+        width: 100%;
+        padding: 10px 6% 20px;
+        text-align: center;
+    }
+
+    .grille-3,
+    .flux {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    body > header {
+        height: auto;
+        min-height: 70px;
+        padding: 12px 5%;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 8px 18px;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+    }
+
+    #accueil {
+        padding-top: 90px;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    .chapitre {
+        padding: 130px 6% 60px;
+    }
+
+    /* Mobile : la carte est centrée au-dessus du résumé */
+    .chapitre-haut {
+        flex-direction: column;
+        gap: 26px;
+        text-align: center;
+    }
+
+    .chapitre-carte {
+        flex: none;
+        width: 170px;
+    }
+
+    .grille-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .projet {
+        padding: 22px;
+    }
+}
+
+
+/* =========================================
+   16. RESPECT DE « MOUVEMENT RÉDUIT »
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+    }
+}
