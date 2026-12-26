@@ -173,7 +173,7 @@ body > header {
 
     border-bottom: 1px solid rgba(244, 241, 248, 0.1);
 
-    z-index: 100;
+    z-index: 250;
 }
 
 nav {
@@ -325,7 +325,8 @@ code {
 
 .arcanes-zone {
     width: 100%;
-    padding: 30px 5% 90px;
+    min-height: 100vh;
+    padding: 40px 5% 0;
     text-align: center;
 }
 
@@ -348,38 +349,88 @@ code {
     50%      { transform: translateY(6px); }
 }
 
+/* Espace réservé à la rangée de cartes : les vraies cartes sont dans la couche fixe (script.js) */
 .arcanes {
+    margin: 0 auto;
+}
+
+/* Mode sans animation : rangée de cartes ordinaire (recto visible) */
+.statique .arcanes {
     display: flex;
     justify-content: center;
     gap: clamp(6px, 2vw, 28px);
-    padding-top: 14px;
+    height: auto !important;
+    width: auto !important;
 }
 
-/* --- Carte : un bouton qui contient la carte 3D --- */
+.statique .arcanes-zone {
+    min-height: 0;
+    padding-bottom: 80px;
+}
+
 .carte-btn {
     width: clamp(58px, 15vw, 190px);
     padding: 0;
     background: none;
     border: none;
     cursor: pointer;
-    transition: transform var(--transition-cartoon);
 }
 
-/* Survol : la carte se soulève et grandit légèrement (sans se retourner) */
-@media (hover: hover) {
-    .carte-btn:hover,
-    .carte-btn:focus-visible {
-        transform: translateY(-14px) scale(1.06);
-        z-index: 2;
-    }
+/* =========================================
+   8. COUCHE DES CARTES ANIMÉES (position: fixed)
+   Les 5 cartes vivent ici, au-dessus de la page. Leur position, leur taille
+   et leur angle sont calculés par script.js à chaque défilement.
+========================================= */
 
-    .carte-btn:hover .tarot {
-        filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.55));
-    }
+.carte-fixe {
+    position: fixed;
+    z-index: 300;
+    cursor: pointer;
+    will-change: left, top, width, height;
 }
 
-.carte-btn.choisie {
-    visibility: hidden;
+.carte-fixe .tarot {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.carte-fixe:focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 4px;
+}
+
+/* Voile sombre pendant que la carte est au centre */
+#voile {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(8, 8, 12, 0.8);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Bandeau du « dock » (rangée réduite en bas de l'écran) */
+#dockbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 150;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(23, 23, 28, 0.97) 60%, rgba(23, 23, 28, 0));
+    border-top: 1px solid rgba(244, 241, 248, 0.08);
+}
+
+/* Emplacement laissé vide (pointillés) quand une carte voyage */
+.fantome {
+    position: fixed;
+    z-index: 160;
+    border: 2px dashed rgba(185, 154, 245, 0.55);
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
 }
 
 /* --- Structure d'une carte 3D --- */
@@ -485,6 +536,14 @@ code {
     position: relative;
 }
 
+/* Mode animé : une « piste » vide avant le texte (le temps que la carte grossisse,
+   se retourne et se range) et de la marge après (le temps qu'elle retourne au dock).
+   100vh et 70vh doivent rester identiques aux constantes de script.js */
+.js:not(.statique) .chapitre {
+    padding-top: 100vh;
+    padding-bottom: 70vh;
+}
+
 .chapitre:nth-of-type(odd) {
     background-color: var(--color-secondary);
 }
@@ -501,15 +560,23 @@ code {
 
 .chapitre-corps {
     display: grid;
-    grid-template-columns: clamp(150px, 19vw, 230px) 1fr;
-    gap: 50px;
+    grid-template-columns: var(--col, clamp(150px, 19vw, 230px)) 1fr;
+    gap: 40px;
     align-items: start;
 }
 
-/* Carte collée (sticky) à gauche pendant la lecture du chapitre */
+/* Colonne réservée à la carte : vide en mode animé (la carte est dans la couche fixe) */
 .chapitre-carte {
+    min-height: 1px;
+}
+
+.statique .chapitre-carte {
     position: sticky;
     top: 110px;
+}
+
+.chapitre-resume .eyebrow {
+    text-align: left;
 }
 
 .chapitre-resume {
@@ -633,7 +700,7 @@ code {
 
 .flux {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
 }
 
@@ -776,7 +843,7 @@ code {
 }
 
 footer {
-    padding: 30px 5%;
+    padding: 30px 5% 130px;
     text-align: center;
     font-size: 0.85rem;
     opacity: 0.6;
@@ -824,12 +891,14 @@ footer p {
         text-align: center;
     }
 
-    .flux {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media screen and (max-width: 768px) {
+
+    .flux {
+        grid-template-columns: 1fr;
+    }
+
 
     body > header {
         height: auto;
@@ -858,19 +927,33 @@ footer p {
         padding: 130px 6% 60px;
     }
 
-    /* Mobile : la carte est centrée au-dessus du résumé (non collée) */
+    /* Mode animé : colonne étroite pour la carte rangée à gauche */
     .chapitre-corps {
+        gap: 14px;
+    }
+
+    .js:not(.statique) .chapitre {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    /* Mode sans animation : la carte est centrée au-dessus du résumé */
+    .statique .chapitre-corps {
         grid-template-columns: 1fr;
         gap: 26px;
     }
 
-    .chapitre-carte {
+    .statique .chapitre-carte {
         position: static;
         width: 170px;
         margin: 0 auto;
     }
 
-    .chapitre-resume {
+    .statique .chapitre-resume {
+        text-align: center;
+    }
+
+    .statique .chapitre-resume .eyebrow {
         text-align: center;
     }
 
@@ -898,4 +981,18 @@ footer p {
         animation-duration: 0.01ms !important;
         animation-delay: 0s !important;
     }
+}
+
+
+/* =========================================
+   17. ÉTIQUETTE DE CHAPITRE
+========================================= */
+
+.eyebrow {
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-blue);
 }
