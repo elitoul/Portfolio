@@ -162,79 +162,121 @@ function animerLucioles() {
 
 
 /* =========================================
-   3. CARTES D'ACCUEIL ET COUVERTURES DE CHAPITRE
+   3. CARTES : CONSTRUCTION
 ========================================= */
 
 const listeArcanes = document.getElementById("arcanes-liste");
-const voile = document.getElementById("voile");
-let animationEnCours = false;
+const liensNav = document.querySelectorAll("nav a");
 
-// Les 5 cartes, verso visible
-CARTES.forEach((carte) => {
+// Les 5 cartes d'accueil, verso visible. Un clic fait défiler jusqu'au chapitre.
+const cartesAccueil = CARTES.map((carte) => {
     const bouton = document.createElement("button");
     bouton.type = "button";
     bouton.className = "carte-btn";
-    bouton.dataset.id = carte.id;
-    bouton.setAttribute("aria-label", `Ouvrir « ${carte.section} » (${carte.nom}, arcane ${carte.numero})`);
-    bouton.appendChild(creerTarot(carte, false));
-    bouton.addEventListener("click", () => selectionner(bouton, carte));
+    bouton.setAttribute("aria-label", `Aller à « ${carte.section} » (${carte.nom}, arcane ${carte.numero})`);
+
+    const tarot = creerTarot(carte, false);
+    bouton.appendChild(tarot);
+    bouton.addEventListener("click", () => allerA(carte.id));
     listeArcanes.appendChild(bouton);
+
+    return { tarot, inner: tarot.querySelector(".tarot-inner") };
 });
 
-// Couverture de chaque chapitre : la carte, déjà retournée
-document.querySelectorAll(".chapitre-carte").forEach((zone) => {
+// Une carte par chapitre (collée à gauche pendant la lecture)
+const cartesChapitres = Array.from(document.querySelectorAll(".chapitre")).map((section) => {
+    const zone = section.querySelector(".chapitre-carte");
     const carte = CARTES.find((c) => c.cle === zone.dataset.carte);
-    zone.appendChild(creerTarot(carte, true));
+    const tarot = creerTarot(carte, false);
+    zone.appendChild(tarot);
     zone.setAttribute("role", "img");
     zone.setAttribute("aria-label", `Carte ${carte.nom}, arcane ${carte.numero}`);
+
+    return { section, zone, tarot, inner: tarot.querySelector(".tarot-inner") };
 });
 
 
 /* =========================================
-   4. OUVERTURE D'UN CHAPITRE
+   4. ANIMATION DES CARTES PILOTÉE PAR LE SCROLL
+   À chaque défilement, on calcule l'avancement (0 → 1) de chaque carte
+   à partir de la position de sa section dans la fenêtre, puis on en
+   déduit son angle, sa taille et son inclinaison.
+
+   Carte d'accueil : se retourne (verso → recto), les unes après les autres.
+   Carte de chapitre :
+     - à l'arrivée du chapitre : se retourne (verso → recto) et se « détache » (un peu plus grande, légèrement inclinée) ;
+     - pendant la lecture : reste collée à gauche, illustration visible ;
+     - en bas du texte : retrouve sa position initiale (taille normale, droite), face recto.
 ========================================= */
 
-const chapitres = document.querySelectorAll(".chapitre");
-const liensNav = document.querySelectorAll("nav a");
-let chapitreOuvert = null;
+const borner = (x) => Math.max(0, Math.min(1, x));
+const adoucir = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const grandEcran = window.matchMedia("(min-width: 769px)");
 
-function marquerNav(id) {
-    liensNav.forEach((lien) => lien.classList.toggle("active", lien.getAttribute("href") === "#" + id));
+function mettreAJour() {
+    const vh = window.innerHeight;
+
+    // --- Cartes d'accueil ---
+    const haut = listeArcanes.getBoundingClientRect().top;
+    const base = borner((vh * 0.92 - haut) / (vh * 0.45));
+    cartesAccueil.forEach((c, i) => {
+        const a = reduireMouvement ? 1 : borner(base * 1.5 - i * 0.12);
+        c.inner.style.transform = `rotateY(${180 * adoucir(a)}deg)`;
+    });
+
+    // --- Cartes de chapitre ---
+    cartesChapitres.forEach((c) => {
+        const r = c.section.getBoundingClientRect();
+
+        // a : retournement, dans les premiers 55 % de hauteur d'écran défilés
+        const a = reduireMouvement ? 1 : borner((vh * 0.8 - r.top) / (vh * 0.55));
+        // b : retour à la position initiale, sur les derniers 70 % d'écran du chapitre
+        const b = reduireMouvement || !grandEcran.matches ? 1 : borner((vh * 1.7 - r.bottom) / (vh * 0.7));
+
+        const detachee = adoucir(a) * (1 - b);
+        const echelle = grandEcran.matches ? 1 + 0.12 * detachee : 1;
+        const inclinaison = grandEcran.matches ? -3 * detachee : 0;
+
+        c.inner.style.transform = `rotateY(${180 * adoucir(a)}deg)`;
+        c.tarot.style.transform = `rotate(${inclinaison}deg) scale(${echelle})`;
+    });
+
+    marquerNavigation(vh);
 }
 
-// Affiche un seul chapitre à la fois et place la page dessus
-function afficherChapitre(id, avecAttente) {
-    chapitres.forEach((section) => { section.hidden = section.id !== id; });
-    const section = document.getElementById(id);
-    const zoneCarte = section.querySelector(".chapitre-carte");
-
-    section.classList.toggle("sans-delai", !avecAttente);
-    zoneCarte.classList.toggle("attente", avecAttente);   // carte invisible tant que la carte volante n'est pas arrivée
-
-    // Placement instantané (le défilement doux serait trop lent ici)
-    window.scrollTo({ top: section.offsetTop, behavior: "instant" });
-
-    chapitreOuvert = id;
-    marquerNav(id);
-
-    if (id === "veille") chargerFlux();
-    return zoneCarte;
+// Lien actif dans la navbar : le chapitre qui occupe le milieu de l'écran
+function marquerNavigation(vh) {
+    let actif = "accueil";
+    cartesChapitres.forEach((c) => {
+        const r = c.section.getBoundingClientRect();
+        if (r.top <= vh * 0.4 && r.bottom > vh * 0.4) actif = c.section.id;
+    });
+    liensNav.forEach((lien) => lien.classList.toggle("active", lien.getAttribute("href") === "#" + actif));
 }
 
-function fermerChapitre() {
-    chapitres.forEach((section) => { section.hidden = true; });
-    chapitreOuvert = null;
-    marquerNav("accueil");
+// requestAnimationFrame : au maximum un calcul par image affichée (fluide)
+let enAttente = false;
+function surDefilement() {
+    if (enAttente) return;
+    enAttente = true;
+    requestAnimationFrame(() => {
+        mettreAJour();
+        enAttente = false;
+    });
 }
+window.addEventListener("scroll", surDefilement, { passive: true });
+window.addEventListener("resize", surDefilement);
 
-// Navigation (navbar) : accès direct, sans animation de carte
+
+/* =========================================
+   5. NAVIGATION : DÉFILEMENT DOUX VERS UNE SECTION
+   (la navbar et les cartes d'accueil sont de simples raccourcis :
+   la lecture normale se fait uniquement au scroll)
+========================================= */
+
 function allerA(id) {
-    if (id === "accueil") {
-        fermerChapitre();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-    }
-    afficherChapitre(id, false);
+    const cible = document.getElementById(id);
+    cible.scrollIntoView({ behavior: reduireMouvement ? "auto" : "smooth", block: "start" });
 }
 
 liensNav.forEach((lien) => {
@@ -246,91 +288,21 @@ liensNav.forEach((lien) => {
     });
 });
 
-document.querySelectorAll("[data-retour]").forEach((lien) => {
-    lien.addEventListener("click", (e) => {
-        e.preventDefault();
-        fermerChapitre();
-        history.replaceState(null, "", "#arcanes");
-        document.getElementById("arcanes").scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-});
-
-// Lien direct (ex. portfolio/#projets) : ouvre le chapitre après l'intro
+// Lien direct (ex. portfolio/#projets) : on se place sur la section après l'intro
 function ouvrirDepuisAdresse() {
     const id = location.hash.slice(1);
-    if (CARTES.some((c) => c.id === id)) allerA(id);
+    const cible = id && document.getElementById(id);
+    if (cible) cible.scrollIntoView({ behavior: "auto", block: "start" });
+    mettreAJour();
 }
 
-// Surligne « Accueil » quand on remonte au-dessus du chapitre ouvert
-window.addEventListener("scroll", () => {
-    if (!chapitreOuvert) { marquerNav("accueil"); return; }
-    const section = document.getElementById(chapitreOuvert);
-    marquerNav(window.scrollY < section.offsetTop - 200 ? "accueil" : chapitreOuvert);
-}, { passive: true });
-
-
-/* =========================================
-   5. SÉLECTION D'UNE CARTE (clic / toucher)
-   1) la carte se détache et grandit au centre
-   2) rotation 3D de 180° → le recto apparaît
-   3) la carte rétrécit jusqu'à sa place dans le chapitre
-========================================= */
-
-async function selectionner(bouton, carte) {
-    if (animationEnCours) return;
-    animationEnCours = true;
-    history.replaceState(null, "", "#" + carte.id);
-
-    // Mouvement réduit : pas d'animation, on ouvre directement
-    if (reduireMouvement) {
-        afficherChapitre(carte.id, false);
-        animationEnCours = false;
-        return;
+// Le flux RSS de la veille se charge dès que la section approche de l'écran
+new IntersectionObserver((entrees, observateur) => {
+    if (entrees.some((e) => e.isIntersecting)) {
+        chargerFlux();
+        observateur.disconnect();
     }
-
-    // Carte volante : même apparence, mais positionnée en "fixed" au-dessus de la page
-    const depart = bouton.getBoundingClientRect();
-    const volante = document.createElement("div");
-    volante.className = "carte-volante";
-    placer(volante, depart);
-    const tarot = creerTarot(carte, false);
-    volante.appendChild(tarot);
-    document.body.appendChild(volante);
-    bouton.classList.add("choisie");
-    voile.classList.add("actif");
-    volante.getBoundingClientRect();   // force le navigateur à enregistrer le point de départ
-
-    // 1) Détachement + agrandissement, au centre de l'écran
-    let hauteur = Math.min(window.innerHeight * 0.78, 640);
-    let largeur = hauteur / 2;
-    if (largeur > window.innerWidth * 0.8) {
-        largeur = window.innerWidth * 0.8;
-        hauteur = largeur * 2;
-    }
-    placer(volante, {
-        left: (window.innerWidth - largeur) / 2,
-        top: (window.innerHeight - hauteur) / 2,
-        width: largeur,
-        height: hauteur
-    });
-    await attendre(700);
-
-    // 2) Rotation 3D de 180° autour de l'axe vertical (rotateY(180deg) dans le CSS)
-    tarot.classList.add("retournee");
-    await attendre(1900);   // 1,1 s de rotation + temps de lecture
-
-    // 3) Le chapitre apparaît ; la carte rétrécit vers sa place à côté du résumé
-    const zoneCarte = afficherChapitre(carte.id, true);
-    const cible = zoneCarte.getBoundingClientRect();
-    voile.classList.remove("actif");
-    placer(volante, cible);
-    await attendre(750);
-
-    zoneCarte.classList.remove("attente");
-    volante.remove();
-    bouton.classList.remove("choisie");
-    animationEnCours = false;
-}
+}, { rootMargin: "400px" }).observe(document.getElementById("veille"));
 
 
 /* =========================================
@@ -375,4 +347,5 @@ async function chargerFlux() {
    7. DÉMARRAGE
 ========================================= */
 
+mettreAJour();
 lancerIntro();
