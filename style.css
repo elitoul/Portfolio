@@ -335,6 +335,19 @@ code {
     color: var(--color-text);
 }
 
+.indice {
+    margin: -18px 0 30px;
+    color: var(--color-blue);
+    font-weight: 700;
+    font-size: 0.95rem;
+    animation: indice 1.8s ease-in-out infinite;
+}
+
+@keyframes indice {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(6px); }
+}
+
 .arcanes {
     display: flex;
     justify-content: center;
@@ -378,6 +391,7 @@ code {
     aspect-ratio: 1 / 2;
     perspective: 1200px;
     transition: filter var(--transition-cartoon);
+    will-change: transform;
 }
 
 .tarot-inner {
@@ -385,7 +399,8 @@ code {
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
-    transition: transform 1s ease-in-out;
+    /* L'angle est piloté par le script en fonction du défilement : pas de transition */
+    will-change: transform;
 }
 
 .tarot.retournee .tarot-inner {
@@ -461,43 +476,11 @@ code {
 
 
 /* =========================================
-   8. CARTE QUI SE DÉTACHE (animation de sélection)
-========================================= */
-
-.voile {
-    position: fixed;
-    inset: 0;
-    z-index: 400;
-    background: rgba(10, 10, 14, 0.72);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-.voile.actif {
-    opacity: 1;
-    visibility: visible;
-}
-
-.carte-volante {
-    position: fixed;
-    z-index: 500;
-    margin: 0;
-    transition: left 0.6s ease, top 0.6s ease, width 0.6s ease, height 0.6s ease;
-}
-
-.carte-volante .tarot {
-    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.7));
-}
-
-
-/* =========================================
    9. STRUCTURE DES CHAPITRES
 ========================================= */
 
 .chapitre {
     width: 100%;
-    min-height: 100vh;
     padding: 120px 8% 90px;
     position: relative;
 }
@@ -516,42 +499,21 @@ code {
     margin-right: auto;
 }
 
-.retour {
-    display: block;
-    width: fit-content;
-    margin-left: max(0px, calc((100% - 1100px) / 2)) !important;
-    margin-bottom: 30px;
-    color: var(--color-blue);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.retour:hover {
-    color: var(--color-purple);
-}
-
-/* Carte à gauche, résumé à droite */
-.chapitre-haut {
-    display: flex;
-    align-items: center;
+.chapitre-corps {
+    display: grid;
+    grid-template-columns: clamp(150px, 19vw, 230px) 1fr;
     gap: 50px;
-    margin-bottom: 50px;
+    align-items: start;
 }
 
+/* Carte collée (sticky) à gauche pendant la lecture du chapitre */
 .chapitre-carte {
-    flex: 0 0 clamp(150px, 19vw, 230px);
-}
-
-.chapitre-carte .tarot-inner {
-    transition: none;
-}
-
-.chapitre-carte.attente {
-    visibility: hidden;
+    position: sticky;
+    top: 110px;
 }
 
 .chapitre-resume {
-    flex: 1;
+    margin-bottom: 36px;
 }
 
 .chapitre-resume p {
@@ -559,29 +521,13 @@ code {
     font-size: 1.15rem;
 }
 
-/* Le contenu détaillé apparaît en dessous, avec un fondu */
-.chapitre-detail {
-    animation: apparition 0.8s ease both;
-    animation-delay: 0.2s;
-}
-
-.chapitre.sans-delai .chapitre-detail {
-    animation-delay: 0s;
-}
-
-@keyframes apparition {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: none; }
-}
-
-
 /* =========================================
    10. PANNEAUX, GRILLES ET ÉTIQUETTES
 ========================================= */
 
 .grille-3 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 24px;
 }
 
@@ -878,7 +824,6 @@ footer p {
         text-align: center;
     }
 
-    .grille-3,
     .flux {
         grid-template-columns: 1fr;
     }
@@ -913,16 +858,20 @@ footer p {
         padding: 130px 6% 60px;
     }
 
-    /* Mobile : la carte est centrée au-dessus du résumé */
-    .chapitre-haut {
-        flex-direction: column;
+    /* Mobile : la carte est centrée au-dessus du résumé (non collée) */
+    .chapitre-corps {
+        grid-template-columns: 1fr;
         gap: 26px;
-        text-align: center;
     }
 
     .chapitre-carte {
-        flex: none;
+        position: static;
         width: 170px;
+        margin: 0 auto;
+    }
+
+    .chapitre-resume {
+        text-align: center;
     }
 
     .grille-2 {
